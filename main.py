@@ -1,6 +1,9 @@
-from validaciones import validar_nombre,validar_cantidad,validar_precio
-from gestor_archivos import guardar_inventario,cargar_inventario
+import sys
+
+from gestor_archivos import cargar_inventario, guardar_inventario
 from herramientas import Herramienta
+from validaciones import validar_cantidad, validar_nombre, validar_precio
+
 lista_herramientas = cargar_inventario()
 
 def mostrar_menu():
@@ -69,9 +72,9 @@ while True:
         while True:
             if salir == "si":
                 break
-            if salir == "no":
+            elif salir == "no":
                 print("!Hasta pronto!")
-                exit()
+                sys.exit()
             else:
                 print("Error : selecciona Si o No ")
                 salir = input("Deseas volver al menu principal?: ")                          
