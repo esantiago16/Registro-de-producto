@@ -1,3 +1,4 @@
 __pycache__/
 inventario.json
 .venv/
+.env
