@@ -16,12 +16,14 @@ def crear_tabla():
 crear_tabla()
 print("Tabla creada exitosamente")
 
-def insertar_herramienta(nombre, cantidad, precio):
+def insertar_producto(nombre, cantidad, precio):
     conn.execute(
         "INSERT INTO IF NOT EXISTS herramientas (nombre, cantidad, precio) VALUES (%s, %s, %s)",
         (nombre, cantidad, precio)
     )
     conn.connection.commit()
 
-primera_herramienta = insertar_herramienta("Martillo", 10, 15.99)
-print("Herramienta insertada exitosamente")
+
+primera_herramienta = insertar_producto("Martillo", 10, 15.99)
+print("Producto insertado exitosamente")
+
