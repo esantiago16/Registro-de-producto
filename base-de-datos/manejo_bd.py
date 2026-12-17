@@ -13,17 +13,26 @@ def crear_tabla():
     )
     conn.connection.commit()
 
-crear_tabla()
-print("Tabla creada exitosamente")
 
 def insertar_producto(nombre, cantidad, precio):
     conn.execute(
-        "INSERT INTO IF NOT EXISTS herramientas (nombre, cantidad, precio) VALUES (%s, %s, %s)",
+        "INSERT INTO herramientas (nombre, cantidad, precio) VALUES (%s, %s, %s)",
         (nombre, cantidad, precio)
     )
     conn.connection.commit()
 
+def recuperar_productos():
+    conn.execute("SELECT * FROM herramientas")
+    filas = conn.fetchall()
+    return filas
 
-primera_herramienta = insertar_producto("Martillo", 10, 15.99)
-print("Producto insertado exitosamente")
+if __name__ == "__main__":
+    crear_tabla()
+    print("Tabla creada exitosamente")
+    primera_herramienta = insertar_producto("Martillo", 10, 15.99)
+    print("Producto insertado exitosamente")
+    productos = recuperar_productos()
+    print("Productos recuperados exitosamente")
+
+
 
