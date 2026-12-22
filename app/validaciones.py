@@ -1,11 +1,11 @@
 def validar_nombre(nombre):
-    return nombre == " " or len(nombre) < 3
+    return not nombre == " " and not len(nombre) < 3
     
 def validar_cantidad(cantidad):
-        return cantidad <= 0
+        return not cantidad <= 0
 
 def validar_precio(precio):
-        return precio <= 0
+        return not precio <= 0
            
 
 
