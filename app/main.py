@@ -1,10 +1,7 @@
-import sys
-
-from gestor_archivos import cargar_inventario, guardar_inventario
+from manejo_bd import insertar_producto, recuperar_productos
 from herramientas import Herramienta
 from validaciones import validar_cantidad, validar_nombre, validar_precio
 
-lista_herramientas = cargar_inventario()
 
 def mostrar_menu():
         print("Menu Principal")
@@ -52,17 +49,15 @@ while True:
                 except ValueError:
                     print("Error , deben ser numeros")
 
-            herramientas = Herramienta(herramienta,cantidad,precio)
-            diccionario = herramientas.a_diccionario()
-            lista_herramientas.append(diccionario)
-            guardar_inventario(lista_herramientas)
+            insertar_producto(herramienta, cantidad, precio)
 
 
     if seleccion == 2 :
         print("INVENTARIO DE HERRAMIENTAS :\n")
-        for item in lista_herramientas:
-            herra = Herramienta(item["herramienta"], item["cantidad"], item["precio"])
-            print(herra.ver_detalle())
+        productos = recuperar_productos()
+        for producto in productos:
+            item = Herramienta(producto[1], producto[3], producto[2])
+            print(item.ver_detalle())
             print("-"*20)
             
     if seleccion == 3 :
@@ -74,7 +69,7 @@ while True:
                 break
             elif salir == "no":
                 print("!Hasta pronto!")
-                sys.exit()
+                exit()
             else:
                 print("Error : selecciona Si o No ")
                 salir = input("Deseas volver al menu principal?: ")                          
