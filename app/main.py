@@ -62,14 +62,14 @@ while True:
             
     if seleccion == 3 :
         print ("Gracias")
-        salir = input("Deseas volver al menu principal?: ")
+    salir = input("Deseas volver al menu principal?: ")
 
-        while True:
-            if salir == "si":
-                break
-            elif salir == "no":
-                print("!Hasta pronto!")
-                exit()
-            else:
-                print("Error : selecciona Si o No ")
-                salir = input("Deseas volver al menu principal?: ")                          
+    while True:
+        if salir == "si":
+            break
+        elif salir == "no":
+            print("!Hasta pronto!")
+            exit()
+        else:
+            print("Error : selecciona Si o No ")
+            salir = input("Deseas volver al menu principal?: ")                          
